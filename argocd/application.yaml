@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: taskmanager
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    # Cseréld le a saját repo URL-edre!
+    repoURL: https://github.com/Zetooooooo/taskmanager.git
+    targetRevision: main
+    path: k8s/overlays/local
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: taskmanager
+
+  syncPolicy:
+    automated:
+      prune: true        # Törölt erőforrások automatikus eltávolítása
+      selfHeal: true     # Kézi változtatások visszaállítása
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true

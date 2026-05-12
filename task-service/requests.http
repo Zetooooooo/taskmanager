@@ -1,0 +1,111 @@
+### Task Service API - Request minták
+### Base URL
+@baseUrl = http://localhost:5001
+@taskId = REPLACE_WITH_REAL_ID
+
+# ─────────────────────────────────────────
+# GET - Összes task lekérése (lapozással)
+# ─────────────────────────────────────────
+
+### Összes task
+GET {{baseUrl}}/api/tasks
+
+### Lapozás (2. oldal, 5 elem)
+GET {{baseUrl}}/api/tasks?page=2&pageSize=5
+
+### Szűrés státusz szerint
+GET {{baseUrl}}/api/tasks?status=Todo
+
+### Szűrés prioritás szerint
+GET {{baseUrl}}/api/tasks?priority=High
+
+### Szűrés kombinálva
+GET {{baseUrl}}/api/tasks?status=InProgress&priority=Medium&page=1&pageSize=10
+
+# ─────────────────────────────────────────
+# GET - Egy task lekérése ID alapján
+# ─────────────────────────────────────────
+
+### Task lekérése ID alapján
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+# ─────────────────────────────────────────
+# POST - Új task létrehozása
+# ─────────────────────────────────────────
+
+### Alap task létrehozása
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Dizájn átnézése",
+  "description": "A főoldal UI dizájnjának felülvizsgálata és visszajelzés adása.",
+  "priority": "High",
+  "assignedUserId": null,
+  "dueDate": "2025-06-01T12:00:00Z"
+}
+
+### Task magas prioritással és hozzárendelt felhasználóval
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Backend API integrációs tesztek",
+  "description": "Minden endpoint lefedése integrációs tesztekkel.",
+  "priority": "High",
+  "assignedUserId": "664f1a2b3c4d5e6f7a8b9c0d",
+  "dueDate": "2025-05-20T09:00:00Z"
+}
+
+### Task alacsony prioritással, határidő nélkül
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "README frissítése",
+  "description": "A projekt dokumentációjának aktualizálása.",
+  "priority": "Low",
+  "assignedUserId": null,
+  "dueDate": null
+}
+
+# ─────────────────────────────────────────
+# PUT - Task módosítása
+# ─────────────────────────────────────────
+
+### Státusz módosítása (Todo -> InProgress)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+### Teljes frissítés
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Módosított cím",
+  "description": "Frissített leírás.",
+  "status": "Done",
+  "priority": "Low",
+  "assignedUserId": null,
+  "dueDate": "2025-07-01T00:00:00Z"
+}
+
+### Prioritás és határidő módosítása
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "priority": "High",
+  "dueDate": "2025-05-15T08:00:00Z"
+}
+
+# ─────────────────────────────────────────
+# DELETE - Task törlése
+# ─────────────────────────────────────────
+
+### Task törlése ID alapján
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
